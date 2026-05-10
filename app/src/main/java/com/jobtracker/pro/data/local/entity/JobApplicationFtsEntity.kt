@@ -1,5 +1,6 @@
 package com.jobtracker.pro.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Fts4
 
@@ -12,7 +13,10 @@ import androidx.room.Fts4
 @Fts4(contentEntity = JobApplicationEntity::class)
 @Entity(tableName = "job_applications_fts")
 data class JobApplicationFtsEntity(
+    @ColumnInfo(name = "company_name")
     val companyName: String,
+    @ColumnInfo(name = "role_title")
     val roleTitle: String,
+    @ColumnInfo(name = "notes")
     val notes: String
 )

@@ -12,11 +12,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -27,20 +29,26 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jobtracker.pro.presentation.components.EmptyStateView
 import com.jobtracker.pro.presentation.components.InterviewCard
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InterviewsScreen(
     viewModel: InterviewsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    InterviewsContent(state = state)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun InterviewsContent(state: InterviewsState) {
+
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                title = { Text("Interviews", style = MaterialTheme.typography.titleLarge) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            LargeTopAppBar(
+                title = { Text("Interviews") },
+                scrollBehavior = scrollBehavior
             )
         }
     ) { padding ->
@@ -105,5 +113,19 @@ fun InterviewsScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun InterviewsPreview() {
+    com.jobtracker.pro.presentation.theme.JobTrackerTheme {
+        InterviewsContent(
+            state = InterviewsState(
+                upcomingInterviews = emptyList(),
+                pastInterviews = emptyList(),
+                isLoading = false
+            )
+        )
     }
 }
