@@ -23,11 +23,13 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -37,20 +39,32 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jobtracker.pro.presentation.components.EmptyStateView
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ContactsScreen(
     viewModel: ContactsViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    ContactsContent(
+        state = state,
+        onDeleteContact = viewModel::onDeleteContact
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ContactsContent(
+    state: ContactsState,
+    onDeleteContact: (com.jobtracker.pro.domain.model.Contact) -> Unit
+) {
+
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                title = { Text("Contacts", style = MaterialTheme.typography.titleLarge) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+            LargeTopAppBar(
+                title = { Text("Contacts") },
+                scrollBehavior = scrollBehavior
             )
         }
     ) { padding ->
@@ -170,7 +184,7 @@ fun ContactsScreen(
                                     }
                                 }
 
-                                IconButton(onClick = { viewModel.onDeleteContact(contact) }) {
+                                IconButton(onClick = { onDeleteContact(contact) }) {
                                     Icon(
                                         Icons.Default.Delete,
                                         contentDescription = "Delete contact",
@@ -185,5 +199,19 @@ fun ContactsScreen(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ContactsPreview() {
+    com.jobtracker.pro.presentation.theme.JobTrackerTheme {
+        ContactsContent(
+            state = ContactsState(
+                contacts = emptyList(),
+                isLoading = false
+            ),
+            onDeleteContact = {}
+        )
     }
 }

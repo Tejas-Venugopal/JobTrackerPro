@@ -24,15 +24,17 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -54,12 +56,31 @@ fun ApplicationDetailScreen(
     viewModel: ApplicationDetailViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    ApplicationDetailContent(
+        state = state,
+        onBack = onBack,
+        onEdit = onEdit,
+        onDelete = { viewModel.onDelete(onDeleted = onBack) }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ApplicationDetailContent(
+    state: ApplicationDetailState,
+    onBack: () -> Unit,
+    onEdit: (Long) -> Unit,
+    onDelete: () -> Unit
+) {
     val dateFormatter = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
 
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                title = { Text("Details", style = MaterialTheme.typography.titleLarge) },
+            LargeTopAppBar(
+                title = { Text("Details") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -70,7 +91,7 @@ fun ApplicationDetailScreen(
                         IconButton(onClick = { onEdit(app.id) }) {
                             Icon(Icons.Default.Edit, contentDescription = "Edit")
                         }
-                        IconButton(onClick = { viewModel.onDelete(onDeleted = onBack) }) {
+                        IconButton(onClick = onDelete) {
                             Icon(
                                 Icons.Default.Delete,
                                 contentDescription = "Delete",
@@ -79,9 +100,7 @@ fun ApplicationDetailScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                scrollBehavior = scrollBehavior
             )
         }
     ) { padding ->
@@ -118,7 +137,7 @@ fun ApplicationDetailScreen(
                 )
                 StatusChip(status = app.status)
 
-                Divider(color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
                 // ── Details ──
                 if (app.location.isNotBlank()) {
@@ -272,6 +291,32 @@ private fun DetailRow(
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun ApplicationDetailPreview() {
+    com.jobtracker.pro.presentation.theme.JobTrackerTheme {
+        ApplicationDetailContent(
+            state = ApplicationDetailState(
+                application = com.jobtracker.pro.domain.model.JobApplication(
+                    id = 1L,
+                    companyName = "Google",
+                    roleTitle = "Senior Android Engineer",
+                    status = com.jobtracker.pro.domain.model.ApplicationStatus.INTERVIEW,
+                    location = "Mountain View, CA",
+                    salaryRange = "$180k - $250k",
+                    jobUrl = "https://google.com/careers",
+                    notes = "First round next week.",
+                    appliedDateMillis = System.currentTimeMillis()
+                ),
+                isLoading = false
+            ),
+            onBack = {},
+            onEdit = {},
+            onDelete = {}
         )
     }
 }

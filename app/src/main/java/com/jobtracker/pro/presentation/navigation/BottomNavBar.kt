@@ -8,6 +8,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 /**
  * Material 3 bottom navigation bar with four destinations.
@@ -19,9 +20,7 @@ fun BottomNavBar(
     modifier: Modifier = Modifier
 ) {
     NavigationBar(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = androidx.compose.ui.unit.dp.times(0)
+        modifier = modifier
     ) {
         bottomNavItems.forEach { item ->
             val selected = currentRoute == item.screen.route
@@ -35,15 +34,8 @@ fun BottomNavBar(
                     )
                 },
                 label = {
-                    Text(text = item.label, style = MaterialTheme.typography.labelSmall)
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    Text(text = item.label)
+                }
             )
         }
     }
