@@ -1,8 +1,10 @@
 package com.jobtracker.pro.di
 
+import com.jobtracker.pro.data.repository.AuthRepositoryImpl
 import com.jobtracker.pro.data.repository.ContactRepositoryImpl
 import com.jobtracker.pro.data.repository.InterviewRepositoryImpl
 import com.jobtracker.pro.data.repository.JobApplicationRepositoryImpl
+import com.jobtracker.pro.domain.repository.AuthRepository
 import com.jobtracker.pro.domain.repository.ContactRepository
 import com.jobtracker.pro.domain.repository.InterviewRepository
 import com.jobtracker.pro.domain.repository.JobApplicationRepository
@@ -36,4 +38,11 @@ abstract class RepositoryModule {
     abstract fun bindContactRepository(
         impl: ContactRepositoryImpl
     ): ContactRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(
+        impl: AuthRepositoryImpl
+    ): AuthRepository
 }
+

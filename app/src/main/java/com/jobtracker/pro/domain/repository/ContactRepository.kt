@@ -17,4 +17,7 @@ interface ContactRepository {
     suspend fun update(contact: Contact)
 
     suspend fun delete(contact: Contact)
+
+    /** Fetches all contacts for [uid] from Firestore and upserts into Room. */
+    suspend fun syncFromFirestore(uid: String)
 }
