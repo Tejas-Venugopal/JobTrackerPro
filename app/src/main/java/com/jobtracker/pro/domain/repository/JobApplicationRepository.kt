@@ -27,4 +27,7 @@ interface JobApplicationRepository {
     suspend fun update(application: JobApplication)
 
     suspend fun delete(application: JobApplication)
+
+    /** Fetches all applications for [uid] from Firestore and upserts into Room. */
+    suspend fun syncFromFirestore(uid: String)
 }

@@ -21,4 +21,7 @@ interface InterviewRepository {
     suspend fun update(interview: Interview)
 
     suspend fun delete(interview: Interview)
+
+    /** Fetches all interviews for [uid] from Firestore and upserts into Room. */
+    suspend fun syncFromFirestore(uid: String)
 }
