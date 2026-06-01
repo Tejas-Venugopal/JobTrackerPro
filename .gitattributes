@@ -1,0 +1,4 @@
+# Tell GitHub's Linguist to ignore generated/build files for language stats
+build/ linguist-vendored
+*.html linguist-detectable=false
+app/build/** linguist-vendored
