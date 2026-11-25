@@ -399,7 +399,7 @@ fun DashboardContent(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                         }
-                        items(state.upcomingInterviews, key = { it.id }) { interview ->
+                        items(state.upcomingInterviews, key = { "interview-${it.id}" }) { interview ->
                             InterviewCard(
                                 interview = interview,
                                 modifier = Modifier.padding(horizontal = 16.dp)
@@ -418,7 +418,7 @@ fun DashboardContent(
                             )
                             Spacer(modifier = Modifier.height(10.dp))
                         }
-                        items(state.recentApplications, key = { it.id }) { app ->
+                        items(state.recentApplications, key = { "app-${it.id}" }) { app ->
                             JobApplicationCard(
                                 application = app,
                                 onClick = { onApplicationClick(app.id) },
