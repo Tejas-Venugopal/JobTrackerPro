@@ -37,30 +37,29 @@ class MainActivity : ComponentActivity() {
                 val currentRoute = navBackStackEntry?.destination?.route
                 val showBottomBar = bottomNavItems.any { it.screen.route == currentRoute }
 
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    contentWindowInsets = WindowInsets(0),
-                    bottomBar = {
-                        if (showBottomBar) {
-                            BottomNavBar(
-                                currentRoute = currentRoute,
-                                onNavigate = { screen ->
-                                    navController.navigate(screen.route) {
-                                        popUpTo(Screen.Dashboard.route) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                }
-                            )
-                        }
-                    }
-                ) { innerPadding ->
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
                     NavGraph(
                         navController = navController,
-                        modifier = Modifier.padding(innerPadding)
+                        modifier = Modifier.fillMaxSize()
                     )
+
+                    if (showBottomBar) {
+                        BottomNavBar(
+                            currentRoute = currentRoute,
+                            onNavigate = { screen ->
+                                navController.navigate(screen.route) {
+                                    popUpTo(Screen.Dashboard.route) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter)
+                        )
+                    }
                 }
             }
         }

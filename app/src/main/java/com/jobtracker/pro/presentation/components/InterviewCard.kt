@@ -1,6 +1,7 @@
 package com.jobtracker.pro.presentation.components
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
@@ -33,13 +33,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jobtracker.pro.domain.model.Interview
 import com.jobtracker.pro.presentation.theme.StatusAccepted
-import com.jobtracker.pro.presentation.theme.StatusInterview
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 /**
- * Timeline-style card for an [Interview] with large date column on the left.
+ * JobHub-style schedule card for an [Interview] with date squircle and relative time badge.
  */
 @Composable
 fun InterviewCard(
@@ -51,35 +51,48 @@ fun InterviewCard(
     val monthFmt = SimpleDateFormat("MMM", Locale.getDefault())
     val timeFmt  = SimpleDateFormat("h:mm a", Locale.getDefault())
     val date     = Date(interview.dateTimeMillis)
-    val accentColor = if (interview.isCompleted) StatusAccepted else StatusInterview
+    val accentColor = if (interview.isCompleted) StatusAccepted else MaterialTheme.colorScheme.secondary
+
+    val diffMs = interview.dateTimeMillis - System.currentTimeMillis()
+    val relativeText = when {
+        interview.isCompleted -> "Done"
+        diffMs <= 0L -> "Now"
+        diffMs < TimeUnit.HOURS.toMillis(24) -> "in ${TimeUnit.MILLISECONDS.toHours(diffMs)}h"
+        else -> {
+            val d = TimeUnit.MILLISECONDS.toDays(diffMs)
+            val h = TimeUnit.MILLISECONDS.toHours(diffMs) % 24
+            "in ${d}d ${h}h"
+        }
+    }
 
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .shadow(
-                elevation = 4.dp,
-                shape = RoundedCornerShape(20.dp),
-                ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
-                spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                elevation = 6.dp,
+                shape = RoundedCornerShape(22.dp),
+                ambientColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                spotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
             )
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(22.dp))
             .animateContentSize(),
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(20.dp)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+        shape = RoundedCornerShape(22.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // ── Date column ──
+            // ── JobHub Date squircle ──
             Box(
                 modifier = Modifier
-                    .size(width = 56.dp, height = 64.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(accentColor.copy(alpha = 0.12f)),
+                    .size(width = 56.dp, height = 62.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(accentColor.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -87,14 +100,17 @@ fun InterviewCard(
                         text = dayFmt.format(date),
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.ExtraBold,
-                            fontSize = 26.sp
+                            fontSize = 22.sp
                         ),
                         color = accentColor
                     )
                     Text(
                         text = monthFmt.format(date).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = accentColor.copy(alpha = 0.8f)
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        color = accentColor.copy(alpha = 0.85f)
                     )
                 }
             }
@@ -104,13 +120,13 @@ fun InterviewCard(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         if (companyName.isNotBlank()) {
                             Text(
                                 text = companyName,
-                                style = MaterialTheme.typography.titleSmall,
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
@@ -118,11 +134,14 @@ fun InterviewCard(
                         }
                         Text(
                             text = interview.type.ifBlank { "Interview" },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = accentColor,
-                            fontWeight = FontWeight.SemiBold
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
+
+                    // Relative time pill or completed check
                     if (interview.isCompleted) {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
@@ -130,6 +149,22 @@ fun InterviewCard(
                             tint = StatusAccepted,
                             modifier = Modifier.size(20.dp)
                         )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(accentColor.copy(alpha = 0.14f))
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = relativeText,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                ),
+                                color = accentColor
+                            )
+                        }
                     }
                 }
 

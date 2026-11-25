@@ -32,6 +32,16 @@ fun NavGraph(
             DashboardScreen(
                 onApplicationClick = { id ->
                     navController.navigate(Screen.ApplicationDetail.createRoute(id))
+                },
+                onSearchClick = {
+                    navController.navigate(Screen.Applications.route) {
+                        popUpTo(Screen.Dashboard.route) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                onAddClick = {
+                    navController.navigate(Screen.AddEditApplication.createRoute())
                 }
             )
         }

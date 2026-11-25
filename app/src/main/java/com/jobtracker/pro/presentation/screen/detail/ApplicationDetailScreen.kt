@@ -103,6 +103,7 @@ fun ApplicationDetailContent(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))
                         .background(
                             Brush.linearGradient(listOf(GradientStart, GradientMid, GradientEnd))
                         )
@@ -309,13 +310,17 @@ private fun SectionCard(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .shadow(
-                elevation = 3.dp,
-                shape = RoundedCornerShape(16.dp),
-                ambientColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.05f)
-            )
-            .clip(RoundedCornerShape(16.dp)),
+                elevation = 6.dp,
+                shape = RoundedCornerShape(22.dp),
+                ambientColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                spotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+            ),
         color = MaterialTheme.colorScheme.surface,
-        shape = RoundedCornerShape(16.dp)
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)
+        ),
+        shape = RoundedCornerShape(22.dp)
     ) {
         Box(modifier = Modifier.padding(16.dp)) { content() }
     }
