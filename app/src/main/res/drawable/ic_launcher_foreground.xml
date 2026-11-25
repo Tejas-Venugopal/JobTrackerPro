@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Briefcase handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M45,39 L45,35 C45,33.34 46.34,32 48,32 L60,32 C61.66,32 63,33.34 63,35 L63,39" />
+
+    <!-- Briefcase main body (rounded rectangle) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,39 L73,39 C76.31,39 79,41.69 79,45 L79,69 C79,72.31 76.31,75 73,75 L35,75 C31.69,75 29,72.31 29,69 L29,45 C29,41.69 31.69,39 35,39 Z" />
+
+    <!-- Pipeline progress bars inside briefcase (indigo accents) -->
+    <path
+        android:fillColor="#6C5CE7"
+        android:pathData="M37,48 L56,48 C57.38,48 58.5,49.12 58.5,50.5 C58.5,51.88 57.38,53 56,53 L37,53 C35.62,53 34.5,51.88 34.5,50.5 C34.5,49.12 35.62,48 37,48 Z" />
+    <path
+        android:fillColor="#C4BCF5"
+        android:pathData="M37,57 L50,57 C51.1,57 52,57.9 52,59 C52,60.1 51.1,61 50,61 L37,61 C35.9,61 35,60.1 35,59 C35,57.9 35.9,57 37,57 Z" />
+    <path
+        android:fillColor="#C4BCF5"
+        android:pathData="M37,65 L45,65 C45.83,65 46.5,65.67 46.5,66.5 C46.5,67.33 45.83,68 45,68 L37,68 C36.17,68 35.5,67.33 35.5,66.5 C35.5,65.67 36.17,65 37,65 Z" />
+
+    <!-- Emerald offer/success badge on bottom-right -->
+    <path
+        android:fillColor="#16845B"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M71,68 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M66.5,68 L69.6,71.1 L75.8,64.8" />
+</vector>
