@@ -27,7 +27,7 @@ val ErrorContainer = Color(0xFFFEE2E2)
 val OnErrorContainer = Color(0xFF7F1D1D)
 
 // ── Neutral surfaces (Light) ──
-val Background = Color(0xFFF8FAFC)
+val Background = Color(0xFFF1F5F9)
 val OnBackground = Color(0xFF0F172A)
 val Surface = Color(0xFFFFFFFF)
 val OnSurface = Color(0xFF0F172A)
@@ -37,14 +37,14 @@ val Outline = Color(0xFFCBD5E1)
 val OutlineVariant = Color(0xFFE2E8F0)
 
 // ── Neutral surfaces (Dark) ──
-val DarkBackground = Color(0xFF0F172A)
+val DarkBackground = Color(0xFF0B1120)
 val DarkOnBackground = Color(0xFFE2E8F0)
-val DarkSurface = Color(0xFF1E293B)
+val DarkSurface = Color(0xFF161E2E)
 val DarkOnSurface = Color(0xFFE2E8F0)
-val DarkSurfaceVariant = Color(0xFF334155)
+val DarkSurfaceVariant = Color(0xFF1E2A3A)
 val DarkOnSurfaceVariant = Color(0xFF94A3B8)
-val DarkOutline = Color(0xFF475569)
-val DarkOutlineVariant = Color(0xFF334155)
+val DarkOutline = Color(0xFF334155)
+val DarkOutlineVariant = Color(0xFF1E293B)
 val DarkPrimaryContainer = Color(0xFF312E81)
 val DarkOnPrimaryContainer = Color(0xFFC7D2FE)
 val DarkSecondaryContainer = Color(0xFF115E59)
@@ -53,6 +53,15 @@ val DarkTertiaryContainer = Color(0xFF78350F)
 val DarkOnTertiaryContainer = Color(0xFFFDE68A)
 val DarkErrorContainer = Color(0xFF7F1D1D)
 val DarkOnErrorContainer = Color(0xFFFECACA)
+
+// ── Glassmorphism surfaces ──
+val GlassSurfaceLight = Color(0xCCFFFFFF)   // 80% white for light cards
+val GlassSurfaceDark  = Color(0x1AFFFFFF)   // 10% white overlay on dark cards
+
+// ── Header gradient ──
+val GradientStart = Color(0xFF6366F1)        // Indigo
+val GradientMid   = Color(0xFF7C3AED)        // Violet
+val GradientEnd   = Color(0xFF8B5CF6)        // Purple
 
 // ── Status colours (used by StatusChip) ──
 val StatusBookmarked = Color(0xFF94A3B8)
