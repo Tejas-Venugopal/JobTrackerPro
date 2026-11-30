@@ -33,3 +33,7 @@ Strict 3-layer **Clean Architecture** with **UDF (`Flow` → `StateFlow`)**:
 ```
 
 Requires **JDK 17** and **Android SDK 34**.
+
+<img width="748" height="1610" alt="image" src="https://github.com/user-attachments/assets/5574ceca-6de0-4ab2-9003-4e39393bcfab" />
+
+<img width="748" height="1610" alt="image" src="https://github.com/user-attachments/assets/86ad614c-dcdf-4a03-a7cd-1844c2132e1f" />
